@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Charmi Patel — Portfolio"
+version = "1.0.0"
+id = "artifacts/charmi-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21933
+
+[services.development]
+run = "pnpm --filter @workspace/charmi-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/charmi-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/charmi-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21933"
+BASE_PATH = "/"
